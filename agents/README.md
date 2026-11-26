@@ -5,4 +5,4 @@ Use these templates with any runtime that can provision separate sessions. The l
 - [Lead](lead.md) plans, reviews, and integrates.
 - [Member](member.md) carries out one assignment. Assign a specific role such as investigation, implementation, testing, or documentation.
 
-Codex can use the [project skill](../.agents/skills/tiny-factory/SKILL.md). Claude Code has [project agent definitions](../.claude/agents/). For manual execution, use the briefs to run one session per seat and copy each result back to the lead.
+Codex can use the [project skill](../.agents/skills/tiny-factory/SKILL.md). Claude Code can use the [`/tiny-factory` project skill](../.claude/skills/tiny-factory/SKILL.md) and [project agent definitions](../.claude/agents/). For manual execution, use the briefs to run one session per seat and copy each result back to the lead.
