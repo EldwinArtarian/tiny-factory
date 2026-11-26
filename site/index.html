@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tiny Software Factory</title><style>
+:root {
+  color-scheme: dark;
+  --page: #0b0b0b;
+  --surface-1: #151515;
+  --surface-2: #1a1a19;
+  --border: #363633;
+  --border-strong: #66645f;
+  --text-primary: #f0efec;
+  --text-secondary: #c3c2b7;
+  --text-muted: #aaa8a1;
+  --bg-accent: #032042;
+  --text-accent: #86b9f7;
+  --bg-success: #11260f;
+  --text-success: #83cc81;
+  --bg-warning: #311a00;
+  --text-warning: #e9ac4d;
+  --bg-danger: #3c0e0e;
+  --text-danger: #ec9393;
+  --control-accent: #afa0fa;
+  --radius: 6px;
+}
+a { color: var(--text-accent); }
+a:visited { color: #c2abdf; }
+
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--text-primary);font:15px/1.5 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:32px clamp(16px,4vw,44px) 48px}h1,h2,p{margin:0}h1{font:500 clamp(32px,5vw,48px)/1.12 Georgia,serif;letter-spacing:-.035em}header{margin-bottom:22px}header p,small{color:var(--text-secondary)}header p{margin-top:6px}button,select{font:inherit;color:inherit;border:1px solid var(--border-strong);border-radius:7px;background:var(--surface-2);padding:6px 10px}button{cursor:pointer;font-weight:550}button:hover:enabled{border-color:var(--text-primary)}button:disabled{opacity:.52;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--control-accent);outline-offset:2px}#nx{background:#d5dfcf;color:#192317;border-color:#d5dfcf}#rs{background:transparent}button i{vertical-align:middle}
+.fc,.panel{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:14px}.panel{margin-top:18px}.panel h2{font-size:16px;margin-bottom:12px}.ft{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:18px;flex:none}.chip{font-size:12px;border-radius:5px;background:var(--surface-1);color:var(--text-secondary);padding:2px 8px}.ch{display:flex;align-items:center;gap:8px;margin-left:26px;padding:9px 0 9px 14px;border-left:1px dashed var(--border-strong);font-size:13px;color:var(--text-secondary)}.fc select{width:100%;margin-top:6px;font-size:13px}.seg{height:17px;border-radius:3px;min-width:2px}.row{display:flex;align-items:center;gap:10px}.actions,.totals{display:flex;gap:8px}.actions>*{flex:1}.actions{margin:10px 0}.team-box{padding:12px;border:1px dashed var(--border-strong);border-radius:12px}.team-box>h2{font-size:13px;font-weight:550;margin-bottom:8px;color:var(--text-secondary)}#team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric{flex:1;padding:12px;background:var(--surface-1);border-radius:8px}.metric strong{display:block;font-size:24px}.setting{display:grid;grid-template-columns:145px minmax(35px,1fr) 42px;align-items:center;gap:10px;margin:10px 0;font-size:14px}.setting output{text-align:right;font-variant-numeric:tabular-nums}input{width:100%;accent-color:var(--control-accent)}.chart{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:8px;font-size:12px}.chart>div{display:flex;gap:2px}#sum,#lg{font-size:13px;color:var(--text-secondary);margin:10px 0}#lg:empty{display:none}.ti{display:inline-block;width:1em;height:1em;background:currentColor;mask:var(--icon) center/contain no-repeat}button[aria-pressed=true]{border-color:var(--control-accent)}
+@media(max-width:480px){main{padding-top:20px}#team{grid-template-columns:1fr}.setting{grid-template-columns:126px minmax(35px,1fr) 38px}.ch{margin-left:12px;gap:5px;padding-left:8px}.fc,.panel{padding:12px}}
+.ti-user{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%2021v-2a6%206%200%200%200-6-6h-4a6%206%200%200%200-6%206v2%20M16%207a4%204%200%201%201-8%200%204%204%200%200%201%208%200%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
+.ti-check{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22m4%2012%205%205L20%206%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
+.ti-x{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M6%206l12%2012%20M18%206%206%2018%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
+.ti-crown{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%206l5%204%204-6%204%206%205-4-2%2012H5z%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
+.ti-search{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M16%2016l5%205%20M18%2010a8%208%200%201%201-16%200%208%208%200%200%201%2016%200%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
+.ti-hammer{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22m3%2021%2010-10%20M9%207l5-5%208%208-5%205z%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
+.ti-checklist{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22m2%206%202%202%204-5%20M11%206h10%20M2%2016l2%202%204-5%20M11%2016h10%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
+.ti-bug{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M7%208h10v7a5%205%200%200%201-10%200z%20M9%208V6a3%203%200%200%201%206%200v2%20M3%2012h4m10%200h4%20M3%2018l4-3m10%200%204%203%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
+.ti-file-text{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M5%202h9l5%205v15H5z%20M14%202v6h5%20M8%2012h8m-8%204h8%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
+.ti-minus{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%2012h16%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
+.ti-arrow-down{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%203v17m-7-7%207%207%207-7%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
+.ti-arrow-up{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%2021V4m-7%207%207-7%207%207%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
+.ti-refresh{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%2010a8%208%200%201%200%200%205%20M20%204v6h-6%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
+</style></head><body><main>
+<header><h1>Tiny software factory</h1><p>Work order · Add CSV export</p></header>
+<div class="actions"><button id="nx">Send work order</button><button id="rs">Reset</button></div>
+<section class="fc" aria-label="Human decision"><div class="row"><span class="ft"><i class="ti ti-user"></i></span><div style="flex:1"><strong>You</strong><br><small>Talks to the lead only</small></div><span class="chip" id="hs">Idle</span></div>
+<div class="actions"><button id="ap" disabled><i class="ti ti-check"></i> Approve</button><button id="rj" disabled><i class="ti ti-x"></i> Reject</button></div></section>
+<div class="ch" id="chA"></div><section id="lead" aria-label="Lead agent"></section><div class="ch" id="chB"></div>
+<section class="team-box"><h2>Team, prompted by the lead only</h2><div id="team"></div></section>
+<section class="panel"><h2>Cost and tokens</h2>
+<div class="setting"><label for="n">Team size</label><input type="range" id="n" min="3" max="5" value="3"><output id="no" for="n">3</output></div>
+<div class="setting"><label for="r">Reading per member</label><input type="range" id="r" min="20" max="200" step="10" value="60"><output id="ro" for="r">60k</output></div>
+<div class="totals"><div class="metric"><small>Lead working alone</small><strong id="c1"></strong><small id="solo-usage"></small><small id="solo-limit"></small></div><div class="metric"><small>Factory</small><strong id="c2"></strong></div></div>
+<p id="sum"></p><div class="actions"><button id="bc">Cost</button><button id="bt">Tokens</button></div>
+<div class="chart"><span>Alone</span><div id="b1"></div><span>Factory</span><div id="b2"></div></div>
+<small style="display:block;margin-top:12px">Standard API rates in USD per token, checked November 23, 2026. Input is uncached. Effort scales estimated output. Each worker run is priced separately. <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">OpenAI rates</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Anthropic rates</a></small></section>
+<div id="lg" role="log" aria-live="polite"></div>
+</main><script>
+const M = {
+  'fable': ['Claude Fable 5.2', 8, 40],
+  'opus': ['Claude Opus 5.5', 4, 20],
+  'sonnet': ['Claude Sonnet 5.5', 2, 10],
+  'haiku': ['Claude Haiku 5.5', 0.1, 0.5],
+  'gpt-6.2-astra': ['GPT-6.2 Astra', 8, 40],
+  'gpt-6.2-sol': ['GPT-6.2 Sol', 2, 10],
+  'gpt-6.1-terra': ['GPT-6.1 Terra', 1, 5],
+  'gpt-6.1-sol': ['GPT-6.1 Sol', 2, 10],
+  'gpt-6-luna': ['GPT-6 Luna', 0.1, 0.5],
+  'gpt-6-astra': ['GPT-6 Astra', 10, 50],
+  'gpt-6-sol': ['GPT-6 Sol', 2, 10]
+};
+const E={low:['Low',0.5],medium:['Medium',0.75],high:['High',1],xhigh:['X-high',1.5],max:['Max',2.5]};
+const A=[{n:'Lead agent',c:'#a590f5',ic:'ti-crown',m:'fable',e:'high'},{n:'Member 1',c:'#5acb9c',ic:'ti-search',m:'haiku',e:'low'},{n:'Member 2',c:'#75abef',ic:'ti-hammer',m:'sonnet',e:'medium'},{n:'Member 3',c:'#f18e65',ic:'ti-checklist',m:'sonnet',e:'high'},{n:'Member 4',c:'#e780a6',ic:'ti-bug',m:'haiku',e:'low'},{n:'Member 5',c:'#eab453',ic:'ti-file-text',m:'haiku',e:'low'}];
+const $=id=>document.getElementById(id);
+function el(t,css,txt){const e=document.createElement(t);if(css)e.style.cssText=css;if(txt!=null)e.textContent=txt;return e;}
+A.forEach((a,j)=>{const w=el('div');w.className='fc';const h=el('div','display:flex;align-items:center;gap:8px;');const t=el('div','background:'+a.c+'26;color:'+a.c+';');t.className='ft';const i=el('i');i.className='ti '+a.ic;i.setAttribute('aria-hidden','true');t.appendChild(i);const nm=el('div','flex:1;min-width:0;font-size:14px;font-weight:500;',a.n);h.appendChild(t);h.appendChild(nm);w.appendChild(h);
+a.st=el('span','display:inline-block;margin-top:8px;','Idle');a.st.className='chip';w.appendChild(a.st);
+a.ms=el('select');a.ms.setAttribute('aria-label',a.n+' model');Object.keys(M).forEach(k=>{const o=el('option',null,M[k][0]);o.value=k;a.ms.appendChild(o);});a.ms.value=a.m;
+a.es=el('select');a.es.setAttribute('aria-label',a.n+' effort');Object.keys(E).forEach(k=>{const o=el('option',null,E[k][0]+' effort');o.value=k;a.es.appendChild(o);});a.es.value=a.e;
+w.appendChild(a.ms);w.appendChild(a.es);a.ct=el('div','font-size:12px;color:var(--text-secondary);margin-top:8px;','');w.appendChild(a.ct);a.w=w;
+a.ms.addEventListener('change',draw);a.es.addEventListener('change',draw);
+(j===0?$('lead'):$('team')).appendChild(w);});
+const K={idle:['Idle','--surface-1','--text-muted','ti-minus'],prompt:['Prompt','--bg-accent','--text-accent','ti-arrow-down'],output:['Output','--bg-success','--text-success','ti-arrow-up'],re:['Re-prompt','--bg-warning','--text-warning','ti-refresh'],review:['Needs review','--bg-danger','--text-danger','ti-arrow-up']};
+function ch(id,kind,text){const k=K[kind],c=$(id);c.textContent='';const i=el('i','font-size:16px;color:var('+k[2]+');');i.className='ti '+k[3];i.setAttribute('aria-hidden','true');const p=el('span','font-size:12px;padding:2px 8px;border-radius:var(--radius);white-space:nowrap;background:var('+k[1]+');color:var('+k[2]+');',k[0]);c.appendChild(i);c.appendChild(p);c.appendChild(el('span','min-width:0;',text));}
+let st='idle',runs=[1,1,1,1,1,1],view='cost',log=[];
+const N=()=>+$('n').value,D=()=>Math.min(3,N());
+function say(t){log.unshift(t);$('lg').textContent='';log.slice(0,6).forEach((l,x)=>{$('lg').appendChild(el('div',x?'':'color:var(--text-primary);',(log.length-x)+'. '+l));});}
+function mem(t,only){for(let j=1;j<=5;j++)if(!only||only===j)A[j].st.textContent=t+(runs[j]>1?' · run '+runs[j]:'');}
+function btn(){const d=st==='decide';$('ap').disabled=!d;$('rj').disabled=!d;$('nx').disabled=d||st==='done';$('nx').textContent=st==='idle'?'Send work order':d?'Waiting on you':st==='done'?'Done':'Next step';}
+function reset(){st='idle';runs=[1,1,1,1,1,1];log=[];$('lg').textContent='';ch('chA','idle','No work order yet');ch('chB','idle','Team waiting');A[0].st.textContent='Idle';mem('Idle');$('hs').textContent='Idle';btn();draw();}
+function step(){const n=N(),d=D();
+if(st==='idle'){st='order';ch('chA','prompt','Work order: add CSV export');$('hs').textContent='Sent order';A[0].st.textContent='Planning';say('You prompt the lead with one work order');}
+else if(st==='order'){st='brief';ch('chB','prompt','Briefs to '+n+' members');mem('Prompted');A[0].st.textContent='Delegating';say('Lead writes a brief for each member');}
+else if(st==='brief'){st='out';ch('chB','output',n+' outputs back to lead');mem('Output sent');A[0].st.textContent='Reviewing';say('Members return outputs to the lead, not to you');}
+else if(st==='out'){st='auto';runs[2]++;ch('chB','re','Member 2: tests fail, redo');mem('Re-prompted',2);A[0].st.textContent='Re-prompting, own call';say('Lead rejects Member 2 itself and re-prompts, no human needed');}
+else if(st==='auto'){st='autook';ch('chB','output','Member 2 fix passes');mem('Output sent',2);A[0].st.textContent='Reviewing';say('Member 2 returns a passing output');}
+else if(st==='autook'){st='decide';ch('chA','review','Member '+d+' wants to drop the old export format');A[0].st.textContent='Waiting on you';$('hs').textContent='Decision needed';say('Lead escalates one scope decision to you');}
+else if(st==='rej'){st='rework';ch('chB','output','Member '+d+' revised output');mem('Output sent',d);A[0].st.textContent='Reviewing';say('Member '+d+' returns a revised output');}
+else if(st==='rework'){st='decide';ch('chA','review','Revised: Member '+d+' keeps both formats');A[0].st.textContent='Waiting on you';$('hs').textContent='Decision needed';say('Lead brings the revised decision back to you');}
+btn();draw();}
+$('nx').addEventListener('click',step);$('rs').addEventListener('click',reset);
+$('ap').addEventListener('click',()=>{st='done';ch('chA','output','Approved. Finished build delivered');ch('chB','idle','Team idle');A[0].st.textContent='Merged and shipped';$('hs').textContent='Approved';say('You approve, lead merges and ships');mem('Complete');btn();draw();});
+$('rj').addEventListener('click',()=>{const d=D();st='rej';runs[d]++;ch('chA','prompt','Rejected: keep the old format');ch('chB','re','Member '+d+': human said no, revise');mem('Re-prompted',d);A[0].st.textContent='Relaying feedback';$('hs').textContent='Rejected';say('You reject, lead turns your feedback into a re-prompt');btn();draw();});
+// Scenario inputs are expressed in thousands of tokens per request.
+function priceRequest(model, inputK, outputK, runs = 1) {
+  let [, inputRate, outputRate] = M[model];
+  if (model === 'haiku' && inputK > 100) {
+    inputRate = 0.50;
+    outputRate = 2.50;
+  }
+  if (model.startsWith('gpt-') && inputK > 272) {
+    inputRate *= 2;
+    outputRate *= 1.5;
+  }
+  const input = Math.round(inputK * 1000) * runs;
+  const output = Math.round(outputK * 1000) * runs;
+  return {input, output, inputRate, outputRate, cost: (input * inputRate + output * outputRate) / 1e6};
+}
+function describeUsage(target, usage) {
+  const {input, output, inputRate, outputRate} = usage;
+  const unit = rate => '$' + (rate / 1e6).toLocaleString('en-US', {maximumFractionDigits: 9});
+  target.replaceChildren(
+    el('div', null, input.toLocaleString('en-US') + ' input × ' + unit(inputRate)),
+    el('div', null, output.toLocaleString('en-US') + ' output × ' + unit(outputRate))
+  );
+}
+const f$=v=>'$'+(v<0.1?v.toFixed(3):v.toFixed(2));
+function bar(id,vals,max){const b=$(id);b.textContent='';vals.forEach(v=>{if(v[0]<=0)return;const s=el('div','background:'+v[1]+';width:'+(v[0]/max*100).toFixed(2)+'%;');s.className='seg';s.title=v[2];b.appendChild(s);});}
+function draw(){const n=N(),R=+$('r').value;$('no').textContent=n;$('ro').textContent=R+'k';
+for(let j=1;j<=5;j++)A[j].w.style.display=j<=n?'block':'none';
+const om=A[0].ms.value,oe=E[A[0].es.value][1];let ex=0;for(let j=1;j<=n;j++)ex+=runs[j]-1;
+const solo = priceRequest(om, 30 + n * R, (6 + n * 0.1 * R) * oe);
+const c1 = solo.cost, t1 = (solo.input + solo.output) / 1000;
+describeUsage($('solo-usage'), solo);
+const gpt = om.startsWith('gpt-');
+$('solo-limit').textContent = solo.input > (gpt ? 922000 : 1000000) || solo.output > 128000 ||
+  solo.input + solo.output > (gpt ? 1050000 : 1000000)
+  ? 'Theoretical cost. This workload needs multiple requests.' : '';
+const lead = priceRequest(om, 30 + 3 * n, (6 + 1.5 * n) * oe);
+const feedback = priceRequest(om, 3, 1.5 * oe, ex);
+lead.input += feedback.input;
+lead.output += feedback.output;
+lead.cost += feedback.cost;
+const usage = [lead];
+for (let j = 1; j <= n; j++) {
+  const member = A[j];
+  const effort = E[member.es.value][1];
+  usage.push(priceRequest(member.ms.value, R * 1.1, 0.1 * R * effort, runs[j]));
+}
+const usd = usage.map(item => item.cost);
+const tok = usage.map(item => (item.input + item.output) / 1000);
+const c2 = usd.reduce((sum, value) => sum + value, 0);
+const t2 = tok.reduce((sum, value) => sum + value, 0);
+usage.forEach((item, index) => {
+  const target = A[index].ct;
+  describeUsage(target, item);
+  target.prepend(el('strong', null, f$(item.cost)));
+});
+$('c1').textContent=f$(c1);$('c2').textContent=f$(c2);
+const dt=Math.round((t2/t1-1)*100),dc=Math.round((1-c2/c1)*100);
+$('sum').textContent='Factory uses '+(dt>=0?dt+'% more':Math.abs(dt)+'% fewer')+' tokens and costs '+(dc>=0?dc+'% less':Math.abs(dc)+'% more')+(ex?', including '+ex+' re-prompt'+(ex>1?'s':''):'')+'.';
+$('bc').setAttribute('aria-pressed',view==='cost');$('bt').setAttribute('aria-pressed',view==='tokens');
+const cv=view==='cost',a1=cv?c1:t1,a2=cv?c2:t2,mx=Math.max(a1,a2),lab=v=>cv?f$(v):Math.round(v)+'k';
+bar('b1',[[a1,A[0].c,'Lead alone: '+lab(a1)]],mx);
+const v2=[];for(let j=0;j<=n;j++){const v=cv?usd[j]:tok[j];v2.push([v,A[j].c,A[j].n+': '+lab(v)]);}bar('b2',v2,mx);
+$('bc').style.background=cv?'var(--surface-1)':'transparent';$('bt').style.background=cv?'transparent':'var(--surface-1)';}
+$('n').addEventListener('input',()=>{if(st!=='idle')reset();else draw();});
+$('r').addEventListener('input',draw);
+$('bc').addEventListener('click',()=>{view='cost';draw();});$('bt').addEventListener('click',()=>{view='tokens';draw();});
+reset();
+</script></body></html>

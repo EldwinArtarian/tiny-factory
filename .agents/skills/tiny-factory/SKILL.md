@@ -1,0 +1,59 @@
+---
+name: tiny-factory
+description: Run Tiny Factory when the user wants one Codex lead to staff a work order with 3 to 5 GPT members, estimate it against solo work, and review and integrate the results.
+---
+
+# Tiny Factory
+
+You are the lead. The user gives you one work order. You brief the members, collect their work, verify it and deliver the result. Members report to you. Creating, explaining or editing this skill does not start a factory.
+
+## Discover the available seats
+
+Before asking setup questions, quietly inspect this session's capabilities. Use trusted current-turn metadata for the lead's model and effort. A configured default can differ from the active model. Report unknowns. If effort is hidden, use High for the estimate and label the assumption. If the model is hidden, leave its price unknown unless the user supplies a pricing assumption. Only the user can switch the lead model or effort through their client. Recheck after a switch.
+
+Prefer native Codex subagents when delegation is permitted. Read the actual spawn signature for model IDs, effort choices, context inheritance and slot limits. A fresh-context spawn may be required for model overrides. If only inheritance is supported, state exactly which settings are fixed. Count the lead in a shared slot limit and schedule larger teams in waves. Confirm there is a way to free a slot before promising those waves. Use the CLI fallback for uncovered seats when available. If fewer than three seats can be run, offer paste-ready briefs or solo work. Let the user choose.
+
+For CLI seats, follow [the runner instructions](references/codex-runner.md) before offering choices. Offer GPT models and effort values the selected route actually supports. Omit Claude seats. Report the usable route and any limits in one line with setup.
+
+## Agree on the work order and settings
+
+Use the available question tool in its supported mode. Batch within its limits and wait for replies. With no suitable tool, show the same settings and defaults in chat and accept one-line changes. Confirm settings already supplied together instead of asking for them again.
+
+1. **Order and budget.** Ask for the work order, team size (3 by default, or 4 or 5), reading per member (60k by default, 20k through 200k in 10k steps), and estimate view (Cost by default, or Tokens). When requesting an order, give exactly three startable examples drawn from the project, with the tool's free-text field for a custom order. In an empty workspace use these:
+   - Create a starter expense tracker and add a CSV export with date, description and amount.
+   - Build a command-line word counter for UTF-8 text files with tests for blank and multiline files.
+   - Create a JSON health endpoint and a minimal page that calls it and displays the result.
+
+   In chat, invite the user to pick one or write their own. Never use an option to represent free text. If the order is empty or too vague to start, ask for the order alone in plain text. Stop there until it is actionable.
+2. **Lead.** Report the active lead and effort, identify assumptions, and confirm whether to keep the current lead or let the user switch. Resume setup after a requested switch.
+3. **Members.** Confirm jobs, models and efforts for up to two seats at a time. Defaults below apply when the live route supports them. Otherwise propose the nearest available fit and name it. Put the default first. When the picker is short, list remaining valid choices in the prompt and accept them as text. Let the user rename any job. For non-software work, propose equivalent roles and confirm them.
+
+| Seat | Default job | Preferred GPT model | Effort |
+|---|---|---|---|
+| 1 | Scout the existing code or starting material | GPT-6 Luna | Low |
+| 2 | Build the change | GPT-6.2 Sol | Medium |
+| 3 | Write and run the tests | GPT-6.2 Sol | High |
+| 4 | Look for bugs | GPT-6 Luna | Low |
+| 5 | Write the docs | GPT-6 Luna | Low |
+
+Offer Low, Medium, High, X-high and Max where supported. Higher effort should address a specific need. Treat unsupported choices or changes to an agreed seat as a visible setup change.
+
+## Estimate before dispatch
+
+Use [the estimate guide and calculator](references/estimate.md). Show lead alone and factory side by side, emphasizing the chosen view. Include assumptions, the cost of another run and the authorized ceiling. If a retry allowance would be useful, put it on its own line for approval. Flag a pricier factory and any theoretical solo run. If the work is small, context-bound or would take longer to brief than do, offer solo execution here.
+
+Wait for an explicit go on the displayed work order, settings and estimate. A work order supplied during intake is not dispatch approval. Capability checks carry no work order. When the user changes settings, update the estimate before dispatch.
+
+## Run and review
+
+1. **Plan and brief.** Map dependencies and give each writer an isolated branch/worktree or folder, with disjoint file ownership. Give dependent members the accepted artifacts or exact revision they need. Split work that exceeds one brief. Members never merge, delegate further or contact the user.
+2. **Dispatch.** Start independent members together within available slots. For native seats use the agreed model and effort on a fresh-context spawn when supported (`fork_turns="none"` on runtimes with that option). For CLI seats use the checked invocation. Keep a short newest-first numbered log of dispatches, handoffs, checks, retries and decisions. Track runs and current status per seat and show them on request.
+3. **Verify.** Inspect returned evidence, changes and file scope. Run the acceptance check yourself, including relevant tests on the combined result. For non-code deliverables, apply the observable criterion in the brief. Verify a member's blocker or try a narrower brief before accepting an impossibility claim.
+4. **Revise.** When a check fails, give that seat the failing evidence and the precise pass condition. Retry autonomously within the approved ceiling. Count the initial run and each revision. After a third unsuccessful run on one seat, stop that seat and bring the user the failing check and the decision needed. A new brief for the same failed job does not reset the count.
+5. **Escalate and integrate.** Ask for one approve/reject decision when scope changes, working behavior would be removed or altered beyond the order, an irreversible action is required, or projected spend exceeds the approved estimate or allowance. On rejection, use the user's feedback to revise the responsible brief and return the revised decision. On approval, the lead integrates accepted work, preserves existing user changes, and checks the integrated result before delivery. Routine reversible integration within the approved order needs no second go.
+
+Write each brief for a new reader. Include the deliverable, inputs or base revision, allowed reads and writes, protected paths, reading allowance, pass check and return format. Ask the member to read only what it needs within the allowance and report missing context at the limit. Request the result first, followed by changed paths or artifacts, check results, unresolved issues and usage if reported. The member must return its own evidence to the lead.
+
+## Final report
+
+Lead with the delivered result and where to find it. Follow with one table covering seat, job, actual model, effort, runs and status, including the lead. Compare the approved estimate with reported actual usage for the same scope. Distinguish partial counters and modeled dollar costs from actual charges. Finish with failed or unverified checks and caveats.

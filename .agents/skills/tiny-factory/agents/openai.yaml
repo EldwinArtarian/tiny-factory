@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tiny Factory"
+  short_description: "Run one work order with a small GPT team"
+  default_prompt: "Use $tiny-factory to set up a GPT team for my work order and show me the estimate."

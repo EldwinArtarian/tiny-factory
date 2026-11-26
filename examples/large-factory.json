@@ -1,0 +1,9 @@
+{
+  "title": "Release Engineering Factory",
+  "initial_team_size": 12,
+  "members": [
+    "Requirements", "Implementation", "Regression tests", "Diagnostics",
+    "Documentation", "Data migration", "Performance", "Accessibility",
+    "Compatibility", "Packaging", "Release notes", "Integration review"
+  ]
+}
