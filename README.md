@@ -1,27 +1,43 @@
 # Tiny Factory
 
-Tiny Factory is a way to run one work order with a lead agent and a team of specialists. The lead assigns work, reviews results, sends focused revisions, and brings scope decisions to you. The interactive simulator shows how that workflow compares with a solo run in tokens and estimated API cost.
+![Tiny Factory. One lead coordinates three specialists and brings the reviewed results to you.](docs/readme-banner.png)
 
-[Open the live ChatGPT Sites demo](https://tiny-software-factory.promptsolutions.chatgpt.site) · [Browse the exported site source](site/index.html)
+[**Open the live simulator**](https://tiny-software-factory.promptsolutions.chatgpt.site) · [Download the HTML guide](https://raw.githubusercontent.com/Kazooie64/tiny-factory/main/docs/README.html) · [Contribute](CONTRIBUTING.md)
 
-## Use it
+Give one work order to a lead and a team of specialists. The lead assigns work, reviews the results, and brings decisions to you.
 
-1. Open the live demo or open `site/index.html` locally in a browser.
-2. Choose 3–5 members, reading per member, and each seat's model and effort. Compare **Cost** and **Tokens**.
-3. Click **Send work order** and step through assignment, revision, and human approval. The demo simulates a CSV export work order entirely in your browser.
+## Try the simulator
 
-## Run a real work order in Codex
+Pick **3–5 workers**, set each seat's model and effort, and compare **tokens** and **estimated API cost**. Click **Send work order** to step through a CSV export assignment, a revision, and human approval. The demo makes zero model calls. [Offline simulator source](site/index.html)
 
-Clone this repo and open the checkout as your Codex project. Codex discovers the [bundled skill](.agents/skills/tiny-factory/SKILL.md) under `.agents/skills/` for this checkout. A separate installation is only needed if you want the skill available in unrelated projects. [Codex skill discovery](https://developers.openai.com/codex/skills#where-to-save-skills)
+## Run a real work order
 
-Select **Tiny Factory** in the skill picker or use `$tiny-factory` in the CLI or IDE extension, then give it your work order and the project paths it needs. Review the proposed team and estimate before dispatch. To use the skill from another project, copy the entire `.agents/skills/tiny-factory` folder into that project's `.agents/skills/` or into `~/.agents/skills/` for user-wide access. If it doesn't appear after copying, restart Codex.
+Clone the repo and start your client in that checkout. Both clients discover their bundled project skill without a separate install.
 
-## Run a real work order in Claude Code
+| Client | Example input | Bundled skill |
+| --- | --- | --- |
+| **Codex** | `$tiny-factory Estimate a CSV export work order` | [`.agents/skills/tiny-factory`](.agents/skills/tiny-factory/SKILL.md) |
+| **Claude Code** | `/tiny-factory Estimate a CSV export work order` | [`.claude/skills/tiny-factory`](.claude/skills/tiny-factory/SKILL.md) |
 
-Clone the repo, start Claude Code in the checkout, and enter `/tiny-factory <your work order>`. Claude Code discovers the [bundled project skill](.claude/skills/tiny-factory/SKILL.md) with no separate installation. It proposes a team and estimate for your approval before dispatch. [Claude Code skill locations](https://code.claude.com/docs/en/skills#choose-where-skills-load)
+Select **Tiny Factory** in the Codex skill picker or use the input above in the CLI or IDE extension. In Claude Code, start with the slash command. Give the lead the project paths it needs and review its team, estimate, and retry allowance before dispatch.
 
-For another project, copy the entire `.claude/skills/tiny-factory` folder into that project's `.claude/skills/`. For all local projects, copy it into `~/.claude/skills/`. The [Claude setup notes](CLAUDE.md) and [tool-neutral agent briefs](agents/README.md) cover the workflow and optional project agents.
+<details>
+<summary>Use the skill in other projects</summary>
 
-Build an interactive factory with up to 30 seats using the [custom factory guide](docs/custom-factory.md). See [pricing assumptions](docs/pricing.md) and the provider rates. [OpenAI API pricing](https://developers.openai.com/api/docs/pricing) · [Claude API pricing](https://platform.claude.com/docs/en/about-claude/pricing)
+Copy the whole skill folder into the matching `.agents/skills/` or `.claude/skills/` directory in your other checkout. For user-wide access, use `~/.agents/skills/` for Codex or `~/.claude/skills/` for Claude Code. [Codex skill discovery](https://developers.openai.com/codex/skills#where-to-save-skills) · [Claude Code skill locations](https://code.claude.com/docs/en/skills#choose-where-skills-load)
 
-Factories of any size, alternative orchestration methods, new examples, and small fixes are all welcome. See [Contributing](CONTRIBUTING.md). Released under the [MIT License](LICENSE).
+</details>
+
+[Claude setup notes](CLAUDE.md) · [Tool-neutral agent briefs](agents/README.md)
+
+## Build your own factory
+
+Generate a standalone interactive factory with **3–30 seats** and your own roster. Run from the repo root, then open the generated HTML.
+
+```sh
+python scripts/build_factory.py examples/large-factory.json build/large-factory.html
+```
+
+[Custom factory guide](docs/custom-factory.md) · [Pricing assumptions](docs/pricing.md) · [OpenAI API pricing](https://developers.openai.com/api/docs/pricing) · [Claude API pricing](https://platform.claude.com/docs/en/about-claude/pricing)
+
+Factories of any size, new orchestration methods, examples, and small fixes are welcome. [Contribution guide](CONTRIBUTING.md) · [MIT License](LICENSE)
