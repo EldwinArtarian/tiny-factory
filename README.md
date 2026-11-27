@@ -1,10 +1,12 @@
+![Tiny Factory workshop illustration: a work order goes to three specialists, then through human review at an approval gate.](docs/tiny-factory-workshop.svg)
+
 # Tiny Factory
 
-![Tiny Factory. One lead coordinates three specialists and brings the reviewed results to you.](docs/readme-banner.png)
+One work order goes to a lead, who briefs the specialists and brings their reviewed draft back for your approval.
 
-[**Open the live simulator**](https://tiny-software-factory.promptsolutions.chatgpt.site) · [Download the HTML guide](https://raw.githubusercontent.com/Kazooie64/tiny-factory/main/docs/README.html) · [Contribute](CONTRIBUTING.md)
+[**Open the live simulator →**](https://tiny-software-factory.promptsolutions.chatgpt.site)
 
-Give one work order to a lead and a team of specialists. The lead assigns work, reviews the results, and brings decisions to you.
+[Download the HTML guide](https://raw.githubusercontent.com/Kazooie64/tiny-factory/main/docs/README.html) · [Contribute](CONTRIBUTING.md)
 
 ## Try the simulator
 
